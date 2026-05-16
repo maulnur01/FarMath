@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🌿 FarMath — Kebun Matematika Virtual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800;900&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════════
+     LOADING SCREEN
+══════════════════════════════════════════ -->
+<div id="loading-screen">
+  <div class="ls-bg">
+    <div class="ls-bubble b1"></div>
+    <div class="ls-bubble b2"></div>
+    <div class="ls-bubble b3"></div>
+    <div class="ls-bubble b4"></div>
+  </div>
+  <div class="ls-side-plants">
+    <div class="lsp-item lsp1">🌿</div>
+    <div class="lsp-item lsp2">🌱</div>
+    <div class="lsp-item lsp3">🌾</div>
+    <div class="lsp-item lsp4">🍃</div>
+    <div class="lsp-item lsp5">🌿</div>
+    <div class="lsp-item lsp6">🌱</div>
+  </div>
+  <div class="ls-waterdrops">
+    <div class="ls-drop wd1"></div>
+    <div class="ls-drop wd2"></div>
+    <div class="ls-drop wd3"></div>
+    <div class="ls-drop wd4"></div>
+    <div class="ls-drop wd5"></div>
+  </div>
+  <div class="ls-content">
+    <div class="ls-greenhouse-anim">
+      <div class="lsg-roof">🏡</div>
+      <div class="lsg-plant-grow">
+        <span class="lgp-s1">🌱</span>
+        <span class="lgp-s2">🌿</span>
+        <span class="lgp-s3">🌳</span>
+      </div>
+    </div>
+    <div class="ls-logo-wrap">
+      <h1 class="ls-title">Far<span>Math</span></h1>
+      <p class="ls-sub">🌿 Kebun Matematika Virtual 🌿</p>
+    </div>
+    <div class="ls-bar-outer">
+      <div class="ls-bar-fill" id="loading-bar"></div>
+      <span class="ls-pct" id="loading-pct">0%</span>
+    </div>
+    <p class="ls-msg" id="loading-msg">🌱 Menyiapkan rumah kaca virtual…</p>
+    <div class="ls-dots">
+      <span class="ls-dot"></span>
+      <span class="ls-dot"></span>
+      <span class="ls-dot"></span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     MAIN MENU / HOME SCREEN
+══════════════════════════════════════════ -->
+<div id="main-menu" class="hidden screen-layer">
+  <div class="mm-bg-layer">
+    <div class="mm-sky"></div>
+    <div class="mm-hills"></div>
+    <div class="mm-greenhouse-silhouette"></div>
+  </div>
+  <div class="mm-deco-cloud c1">☁️</div>
+  <div class="mm-deco-cloud c2">⛅</div>
+  <div class="mm-deco-cloud c3">☁️</div>
+  <div class="mm-deco-sun">☀️</div>
+  <div class="mm-ground-plants">
+    <span class="mgp mgp1">🌿</span>
+    <span class="mgp mgp2">🌻</span>
+    <span class="mgp mgp3">🌱</span>
+    <span class="mgp mgp4">🌿</span>
+    <span class="mgp mgp5">🌾</span>
+  </div>
+  <div class="mm-card">
+    <div class="mm-header">
+      <div class="mm-logo-badge">
+        <div class="mlb-icon-wrap">
+          <span class="mlb-plant">🌿</span>
+        </div>
+        <div class="mlb-text">
+          <span class="mlb-title">Far<b>Math</b></span>
+          <span class="mlb-sub">✨ Seru Belajar Matematika! ✨</span>
+        </div>
+      </div>
+      <p class="mm-desc">Game Edukasi bernuansa Kebun Hidroponik untuk siswa Sekolah Dasar</p>
+    </div>
+    <div class="mm-nav">
+      <button class="mm-btn primary" id="btn-main-start">
+        <span class="mbtn-ico">🚀</span>
+        <span class="mbtn-lbl">Mulai Game</span>
+        <span class="mbtn-arrow">▶</span>
+      </button>
+      <button class="mm-btn quiz-btn" id="btn-main-quiz">
+        <span class="mbtn-ico">🧠</span>
+        <span class="mbtn-lbl">Kuis Matematika</span>
+        <span class="mbtn-arrow">★</span>
+      </button>
+      <div class="mm-btn-row">
+        <button class="mm-btn sec" id="btn-main-cttp">
+          <span class="sec-ico">🎯</span>
+          <span>CP &amp; TP</span>
+        </button>
+        <button class="mm-btn sec" id="btn-main-materi">
+          <span class="sec-ico">📖</span>
+          <span>Materi</span>
+        </button>
+        <button class="mm-btn sec" id="btn-main-setting">
+          <span class="sec-ico">⚙️</span>
+          <span>Setting</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     CAPAIAN & TUJUAN PEMBELAJARAN
+══════════════════════════════════════════ -->
+<div id="cttp-screen" class="hidden screen-layer overlay-screen">
+  <div class="page-card wide">
+    <div class="page-hdr teal">
+      <span class="ph-ico">🎯</span>
+      <h2>Capaian &amp; Tujuan Pembelajaran</h2>
+      <button class="btn-x" data-back="main-menu">✕</button>
+    </div>
+    <div class="page-body scroll-body">
+      <div class="info-block green">
+        <div class="ib-tag">📌 Capaian Pembelajaran (CP)</div>
+        <p>Peserta didik dapat menunjukkan pemahaman dan intuisi bilangan (number sense) pada bilangan cacah sampai 1.000.000. Mereka dapat membaca, menulis, menentukan nilai tempat, membandingkan, mengurutkan, melakukan komposisi dan dekomposisi bilangan tersebut. Mereka juga dapat menyelesaikan masalah yang berkaitan dengan uang. Mereka dapat melakukan operasi penjumlahan, pengurangan, perkalian, dan pembagian bilangan cacah sampai 100.000. Mereka juga dapat menyelesaikan masalah yang berkaitan dengan KPK dan FPB. Peserta didik dapat membandingkan dan mengurutkan berbagai pecahan termasuk pecahan campuran, melakukan operasi penjumlahan dan pengurangan pecahan, serta melakukan operasi perkalian dan pembagian pecahan dengan bilangan asli. Mereka dapat mengubah pecahan menjadi desimal, serta membandingkan dan mengurutkan bilangan desimal (satu angka di belakang koma).</p>
+      </div>
+      <div class="info-block blue">
+        <div class="ib-tag">✅ Tujuan Pembelajaran (TP)</div>
+        <ul class="tp-list">
+          <li>✅ Menentukan nilai Kelipatan Persekutuan Terkecil (KPK) dengan benar (Degree).</li>
+          <li>✅ Menentukan nilai Faktor Persekutuan Terbesar (FPB) dengan benar (Degree).</li>
+          <li>✅ Menyelesaikan masalah KPK dan FPB dengan benar (Degree).</li>
+        </ul>
+      </div>
+      <div class="info-block yellow">
+        <div class="ib-tag">📚 Materi Pokok</div>
+        <p><strong>KPK &amp; FPB</strong> — mencakup: faktorisasi prima, pohon faktor, tabel kelipatan, permasalahan kontekstual penjadwalan panen, pembagian bibit/pupuk, serta soal cerita berbasis pertanian hidroponik.</p>
+      </div>
+    </div>
+    <button class="btn-back" data-back="main-menu">⬅ Kembali ke Menu</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     MATERI KPK & FPB
+══════════════════════════════════════════ -->
+<div id="materi-screen" class="hidden screen-layer overlay-screen">
+  <div class="page-card wide">
+    <div class="page-hdr green">
+      <span class="ph-ico">📖</span>
+      <h2>Materi KPK &amp; FPB</h2>
+      <button class="btn-x" data-back="main-menu">✕</button>
+    </div>
+    <div class="page-body">
+      <div class="tab-bar">
+        <button class="tab active" data-tab="tab-fpb">FPB</button>
+        <button class="tab" data-tab="tab-kpk">KPK</button>
+        <button class="tab" data-tab="tab-cara">Cara Hitung</button>
+        <button class="tab" data-tab="tab-tips">Tips Soal</button>
+      </div>
+      <div id="tab-fpb" class="tab-content">
+        <div class="mc-card highlight">
+          <span class="mc-ico">🔢</span>
+          <div>
+            <strong>Apa itu FPB?</strong>
+            <p>FPB (Faktor Persekutuan Terbesar) adalah bilangan bulat positif terbesar yang dapat membagi dua atau lebih bilangan tanpa sisa. Dalam kebun hidroponik, FPB digunakan untuk membagi bibit atau hasil panen secara merata!</p>
+          </div>
+        </div>
+        <div class="mc-card">
+          <span class="mc-ico">🌿</span>
+          <div>
+            <strong>Contoh FPB dalam Hidroponik</strong>
+            <p>Kamu punya 12 bibit selada dan 18 bibit pakcoy. Ingin ditanam di beberapa pot dengan jumlah sama. FPB(12,18) = 6. Jadi bisa dibuat 6 pot: 2 selada + 3 pakcoy tiap pot.</p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-kpk" class="tab-content hidden">
+        <div class="mc-card highlight">
+          <span class="mc-ico">🔄</span>
+          <div>
+            <strong>Apa itu KPK?</strong>
+            <p>KPK (Kelipatan Persekutuan Terkecil) adalah bilangan kelipatan terkecil yang sama-sama dimiliki oleh dua bilangan atau lebih. Dalam pertanian, KPK membantu menentukan kapan dua jadwal panen bertemu!</p>
+          </div>
+        </div>
+        <div class="mc-card">
+          <span class="mc-ico">📅</span>
+          <div>
+            <strong>Contoh KPK dalam Hidroponik</strong>
+            <p>Pakcoy dipanen tiap 4 hari, kangkung tiap 6 hari. Kapan keduanya dipanen bersama? KPK(4,6) = 12. Jadi setiap 12 hari sekali keduanya dipanen bersama!</p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-cara" class="tab-content hidden">
+        <div class="mc-card">
+          <span class="mc-ico">🌳</span>
+          <div>
+            <strong>Pohon Faktor</strong>
+            <p>Pecah bilangan menjadi faktor-faktor prima. Contoh: 12 = 2² × 3, dan 18 = 2 × 3². Untuk FPB ambil faktor sama dengan pangkat terkecil. Untuk KPK ambil semua faktor dengan pangkat terbesar.</p>
+          </div>
+        </div>
+        <div class="mc-card">
+          <span class="mc-ico">📋</span>
+          <div>
+            <strong>Tabel Kelipatan</strong>
+            <p>Tulis kelipatan masing-masing bilangan lalu cari yang paling kecil dari keduanya. Contoh: kelipatan 4 = 4,8,12,16... dan kelipatan 6 = 6,12,18... → KPK = 12.</p>
+          </div>
+        </div>
+      </div>
+      <div id="tab-tips" class="tab-content hidden">
+        <div class="mc-card highlight">
+          <span class="mc-ico">💡</span>
+          <div>
+            <strong>Tips Mengerjakan Soal</strong>
+            <p>Kata "paling banyak", "dibagi rata", "setiap kelompok sama" → gunakan FPB! Kata "bersamaan lagi", "jadwal bertemu", "kapan bersama" → gunakan KPK!</p>
+          </div>
+        </div>
+        <div class="mc-card">
+          <span class="mc-ico">🥬</span>
+          <div>
+            <strong>Konteks Hidroponik</strong>
+            <p>Soal sering berkaitan dengan: membagi bibit sayuran, jadwal penyiraman, frekuensi panen, jumlah netpot, dan pengaturan pupuk nutrisi di sistem hidroponik.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="btn-back" data-back="main-menu">⬅ Kembali ke Menu</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     SETTING
+══════════════════════════════════════════ -->
+<div id="setting-screen" class="hidden screen-layer overlay-screen">
+  <div class="page-card">
+    <div class="page-hdr orange">
+      <span class="ph-ico">⚙️</span>
+      <h2>Pengaturan</h2>
+      <button class="btn-x" data-back="main-menu">✕</button>
+    </div>
+    <div class="page-body">
+      <div class="srow col">
+        <label>🏃 Kecepatan Gerak: <strong id="lbl-speed">Normal</strong></label>
+        <input class="slider" id="sl-speed" type="range" min="3" max="16" value="7"/>
+      </div>
+      <div class="srow col">
+        <label>🖱️ Sensitivitas Mouse: <strong id="lbl-sens">Normal</strong></label>
+        <input class="slider" id="sl-sens" type="range" min="1" max="5" value="2"/>
+      </div>
+      <div class="srow">
+        <label>🌫️ Efek Kabut</label>
+        <label class="toggle">
+          <input type="checkbox" id="tog-fog" checked/>
+          <span class="tslider"></span>
+        </label>
+      </div>
+    </div>
+    <button class="btn-back" data-back="main-menu">⬅ Kembali ke Menu</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PANDUAN BERMAIN
+══════════════════════════════════════════ -->
+<div id="guide-screen" class="hidden screen-layer overlay-screen">
+  <div class="page-card wide">
+    <div class="page-hdr green">
+      <span class="ph-ico">🕹️</span>
+      <h2>Panduan Bermain</h2>
+    </div>
+    <div class="guide-body page-body">
+      <div class="guide-grid">
+        <div class="guide-tile">
+          <span class="gt-ico">⌨️</span>
+          <strong>Gerak</strong>
+          <p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> atau tombol panah untuk berjalan</p>
+        </div>
+        <div class="guide-tile">
+          <span class="gt-ico">🖱️</span>
+          <strong>Pandang</strong>
+          <p>Gerakkan mouse untuk melihat ke segala arah di dalam greenhouse</p>
+        </div>
+        <div class="guide-tile">
+          <span class="gt-ico">👆</span>
+          <strong>Interaksi</strong>
+          <p>Klik kiri pada tanaman untuk mulai mengerjakan soal matematika</p>
+        </div>
+        <div class="guide-tile">
+          <span class="gt-ico">⏸️</span>
+          <strong>Jeda</strong>
+          <p>Tekan <kbd>ESC</kbd> untuk pause dan kembali ke menu</p>
+        </div>
+        <div class="guide-tile">
+          <span class="gt-ico">🌿</span>
+          <strong>Tujuan</strong>
+          <p>Jawab 5 soal per area tanaman. Total 40 soal untuk menyelesaikan misi!</p>
+        </div>
+        <div class="guide-tile">
+          <span class="gt-ico">⭐</span>
+          <strong>Poin</strong>
+          <p>Jawab benar untuk mendapat poin. Semakin cepat semakin baik!</p>
+        </div>
+      </div>
+    </div>
+    <div class="guide-footer">
+      <button class="btn-back ghost" id="btn-guide-back">⬅ Kembali</button>
+      <button class="btn-go" id="btn-guide-go">🚀 Masuk Greenhouse!</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     KUIS MATEMATIKA (Standalone)
+══════════════════════════════════════════ -->
+<div id="quiz-screen" class="hidden screen-layer overlay-screen">
+  <div class="page-card quiz-card">
+    <div class="page-hdr quiz-hdr">
+      <span class="ph-ico">🧠</span>
+      <h2>Kuis Matematika</h2>
+      <button class="btn-x" id="btn-quiz-close">✕</button>
+    </div>
+
+    <!-- Intro kuis -->
+    <div id="quiz-intro" class="quiz-intro">
+      <div class="qi-emoji">🌿</div>
+      <h3>Siap Tantangan Matematika?</h3>
+      <p>Uji pemahamanmu tentang KPK &amp; FPB lewat 20 soal seru bertema kebun hidroponik! Kamu punya waktu <strong>30 menit</strong> untuk menyelesaikan semua soal.</p>
+      <div class="qi-stats">
+        <div class="qi-stat">
+          <span class="qis-val">20</span>
+          <label>📝 Soal</label>
+        </div>
+        <div class="qi-stat">
+          <span class="qis-val">30</span>
+          <label>⏱️ Menit</label>
+        </div>
+        <div class="qi-stat">
+          <span class="qis-val">45s</span>
+          <label>⚡ Per Soal</label>
+        </div>
+      </div>
+      <button class="btn-go" id="btn-quiz-start">🚀 Mulai Kuis!</button>
+    </div>
+
+    <!-- Area soal kuis -->
+    <div id="quiz-play" class="hidden quiz-play-area">
+      <!-- Timer total -->
+      <div class="quiz-total-timer" id="quiz-total-timer">
+        <span class="qtt-ico">⏰</span>
+        <span class="qtt-label">Waktu:</span>
+        <span class="qtt-value" id="qz-total-time">30:00</span>
+      </div>
+      <!-- Progress bar -->
+      <div class="quiz-progress-bar">
+        <div class="qpb-fill" id="quiz-prog-fill"></div>
+      </div>
+      <!-- Meta info -->
+      <div class="quiz-meta">
+        <span class="qm-item">Soal <strong id="qz-num">1</strong>/20</span>
+        <span class="qm-badge" id="qz-cat">FPB</span>
+        <span class="qm-score">⭐ <strong id="qz-score">0</strong></span>
+      </div>
+      <!-- Isi soal -->
+      <div class="quiz-q-body">
+        <div class="qz-plant-icon" id="qz-plant-icon">🥬</div>
+        <div class="qp-context" id="qz-context"></div>
+        <div class="qp-question" id="qz-question"></div>
+        <div class="qp-choices" id="qz-choices"></div>
+        <div class="qp-feedback hidden" id="qz-feedback">
+          <div class="qf-inner" id="qzf-wrap">
+            <span class="qf-emo" id="qzf-icon">✅</span>
+            <div class="qf-info">
+              <div class="qf-title" id="qzf-text">Benar!</div>
+              <div class="qf-explain" id="qzf-explain"></div>
+            </div>
+            <div class="qf-pts" id="qzf-pts">+10</div>
+          </div>
+        </div>
+        <button class="btn-next hidden" id="btn-qz-next">🌿 Soal Berikutnya!</button>
+      </div>
+      <!-- Timer per soal -->
+      <div class="qp-foot">
+        <span>⏱️</span>
+        <div class="timer-bar"><div class="timer-fill" id="qz-timer-fill"></div></div>
+        <span id="qz-timer-txt">45</span>
+      </div>
+    </div>
+
+    <!-- Hasil kuis -->
+    <div id="quiz-result" class="hidden quiz-result">
+      <div class="qr-trophy" id="qr-trophy">🏆</div>
+      <h3>Kuis Selesai! 🎉</h3>
+      <div class="end-grid">
+        <div class="eg-item"><div class="eg-v" id="qr-score">0</div><div class="eg-l">⭐ Skor</div></div>
+        <div class="eg-item"><div class="eg-v green" id="qr-correct">0</div><div class="eg-l">✅ Benar</div></div>
+        <div class="eg-item"><div class="eg-v red" id="qr-wrong">0</div><div class="eg-l">❌ Salah</div></div>
+        <div class="eg-item"><div class="eg-v" id="qr-pct">0%</div><div class="eg-l">🎯 Akurasi</div></div>
+      </div>
+      <div class="end-stars" id="qr-stars">⭐⭐⭐</div>
+      <div class="end-msg" id="qr-msg">Luar Biasa!</div>
+      <div class="end-btns">
+        <button class="end-btn primary" id="btn-qz-retry">🔄 Ulang Kuis</button>
+        <button class="end-btn" id="btn-qz-menu">🏠 Menu Utama</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     GAME CANVAS (THREE.JS)
+══════════════════════════════════════════ -->
+<canvas id="game-canvas" class="hidden"></canvas>
+
+
+<!-- ══════════════════════════════════════════
+     HUD (Heads-Up Display)
+══════════════════════════════════════════ -->
+<div id="hud" class="hidden">
+  <div class="hud-top">
+    <div class="hud-pill green-pill">
+      <span>⭐</span>
+      <div>
+        <span class="hp-lbl">SKOR</span>
+        <span class="hp-val" id="hud-score">0</span>
+      </div>
+    </div>
+    <div class="hud-center">
+      <span class="hud-brand">🌿 FarMath</span>
+      <div class="hud-prog"><div class="hud-prog-fill" id="hud-prog-fill"></div></div>
+      <span class="hud-prog-txt"><span id="hud-done">0</span>/40 Soal</span>
+    </div>
+    <div class="hud-pill orange-pill">
+      <span>📝</span>
+      <div>
+        <span class="hp-lbl">SELESAI</span>
+        <span class="hp-val"><span id="hud-qdone">0</span>/40</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Crosshair tengah layar -->
+  <div class="crosshair">
+    <div class="ch-h"></div>
+    <div class="ch-v"></div>
+    <div class="ch-dot"></div>
+  </div>
+
+  <!-- Petunjuk bawah layar -->
+  <div class="hud-bottom">
+    <div class="hb-p">⌨️ WASD = Jalan</div>
+    <div class="hb-p">🖱️ Mouse = Pandang</div>
+    <div class="hb-p" id="hb-prox">🌿 Cari Tanaman!</div>
+    <div class="hb-p">ESC = Pause</div>
+  </div>
+
+  <!-- Kompas mini -->
+  <div class="mini-compass">
+    <div class="mc-inner">
+      <span class="mc-n">U</span>
+      <span class="mc-e">T</span>
+      <span class="mc-s">S</span>
+      <span class="mc-w">B</span>
+      <div class="mc-arrow" id="cb-arrow"></div>
+    </div>
+  </div>
+
+  <!-- Label tanaman terdekat -->
+  <div id="plant-label" class="plant-label hidden">
+    <span id="plant-label-icon">🥬</span>
+    <span id="plant-label-text">Selada</span>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     PAUSE MENU
+══════════════════════════════════════════ -->
+<div id="ingame-pause" class="hidden screen-layer overlay-screen">
+  <div class="pause-box">
+    <div class="pause-title">⏸️ Dijeda</div>
+    <div class="pause-score">Skor: <strong id="pb-score-val">0</strong></div>
+    <button class="pb-btn primary" id="btn-resume">▶ Lanjutkan</button>
+    <button class="pb-btn" id="btn-restart-mid">🔄 Mulai Ulang</button>
+    <button class="pb-btn danger" id="btn-to-menu">🏠 Menu Utama</button>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     QUESTION OVERLAY (Soal In-Game)
+══════════════════════════════════════════ -->
+<div id="question-overlay" class="hidden overlay-screen">
+  <div class="qpanel">
+    <div class="qp-head">
+      <div class="qp-plant-info">
+        <span class="qp-ico" id="q-icon">🥬</span>
+        <div>
+          <div class="qp-name" id="q-plant-name">Selada</div>
+          <div class="qp-cat" id="q-category">KPK</div>
+        </div>
+      </div>
+      <div class="qp-pts" id="q-pts-badge">+10</div>
+    </div>
+    <div class="qp-body">
+      <div class="qp-context" id="q-context"></div>
+      <div class="qp-question" id="q-question"></div>
+      <div class="qp-choices" id="q-choices"></div>
+      <div class="qp-feedback hidden" id="q-feedback">
+        <div class="qf-inner" id="qf-wrap">
+          <span class="qf-emo" id="fb-icon">✅</span>
+          <div class="qf-info">
+            <div class="qf-title" id="fb-text">Benar!</div>
+            <div class="qf-explain" id="fb-explain"></div>
+          </div>
+          <div class="qf-pts" id="fb-points">+10</div>
+        </div>
+      </div>
+      <button class="btn-next hidden" id="btn-next">🌿 Lanjut Jelajah!</button>
+    </div>
+    <div class="qp-foot">
+      <span>⏱️</span>
+      <div class="timer-bar"><div class="timer-fill" id="q-timer-fill"></div></div>
+      <span id="q-timer-txt">45</span>
+    </div>
+  </div>
+</div>
+
+
+<!-- ══════════════════════════════════════════
+     END SCREEN
+══════════════════════════════════════════ -->
+<div id="end-screen" class="hidden screen-layer overlay-screen">
+  <div class="end-box">
+    <div class="end-trophy" id="end-trophy">🏆</div>
+    <h2 class="end-h2">Misi Selesai!</h2>
+    <p class="end-sub">Selamat! Kamu telah menjelajahi seluruh Greenhouse FarMath! 🌿</p>
+    <div class="end-grid">
+      <div class="eg-item"><div class="eg-v" id="end-score">0</div><div class="eg-l">⭐ Skor</div></div>
+      <div class="eg-item"><div class="eg-v green" id="end-correct">0</div><div class="eg-l">✅ Benar</div></div>
+      <div class="eg-item"><div class="eg-v red" id="end-wrong">0</div><div class="eg-l">❌ Salah</div></div>
+      <div class="eg-item"><div class="eg-v" id="end-pct">0%</div><div class="eg-l">🎯 Akurasi</div></div>
+    </div>
+    <div class="end-stars" id="end-stars">⭐⭐⭐</div>
+    <div class="end-msg" id="end-msg">Luar Biasa!</div>
+    <div class="end-btns">
+      <button class="end-btn primary" id="btn-play-again">🔄 Main Lagi</button>
+      <button class="end-btn" id="btn-end-to-menu">🏠 Menu Utama</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
